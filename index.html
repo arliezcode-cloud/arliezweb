@@ -1,0 +1,182 @@
+    <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>ARLIEZ WEB</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #020617;
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li a {
+            display: block;
+            padding: 15px 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav ul li a:hover {
+            background: #334155;
+        }
+
+        /* DROPDOWN */
+        nav ul li ul {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #1e293b;
+            display: none;
+            min-width: 180px;
+            border-radius: 0 0 8px 8px;
+        }
+
+        nav ul li ul li a {
+            padding: 12px;
+            font-weight: normal;
+        }
+
+        nav ul li.show ul {
+            display: block;
+        }
+
+        /* CONTENT */
+        .container {
+            max-width: 1000px;
+            margin: auto;
+            padding: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* BUTTON */
+        .btn {
+            display: inline-block;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border-radius: 8px;
+            text-decoration: none;
+            margin-top: 10px;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #020617;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Website Arliez</h1>
+    <p>BERISI HAL LAWAKK</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="#">Home</a></li>
+
+        <li>
+            <a href="#" onclick="toggleDropdown(event)">SAYANG AKU GA ▼</a>
+            <ul>
+                <li><a href="#">YA</a></li>
+                <li><a href="#">GA</a></li>
+            </ul>
+        </li>
+
+        <li><a href="#">Kontak</a></li>
+    </ul>
+</nav>
+
+<div class="container">
+    <div class="card">
+        <h2>HAIII ERVINAAAA</h2>
+        <p>
+            TEST DROPDOWN
+        </p>
+        <a href="#" class="btn">COBA PENCETTT</a>
+    </div>
+
+    <div class="card">
+        <h2> 23112009</h2>
+        <p>
+         <Option>
+            23112-009
+         </Option>
+        </p>
+    </div>
+</div>
+
+<footer>
+    <p>ARLIEZ WEB</p>
+</footer>
+
+<script>
+    function toggleDropdown(event) {
+        event.preventDefault();
+        const parent = event.target.parentElement;
+        parent.classList.toggle("show");
+    }
+
+    // Tutup dropdown kalau klik di luar
+    document.addEventListener("click", function(e) {
+        const dropdowns = document.querySelectorAll("nav ul li");
+        dropdowns.forEach(item => {
+            if (!item.contains(e.target)) {
+                item.classList.remove("show");
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
